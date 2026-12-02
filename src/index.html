@@ -64,6 +64,11 @@
         "logo": "https://elegancia-style.de/img/icon-new.jpg",
         "telephone": "+49 7348 6045956",
         "priceRange": "6€–54€",
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "target": "https://elegancia-style.de/termin.html",
+          "name": "Termin online buchen"
+        },
         "currenciesAccepted": "EUR",
         "address": {
           "@type": "PostalAddress",
@@ -139,7 +144,10 @@
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M20 10.2c0 5.8-8 11.8-8 11.8s-8-6-8-11.8a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
   </symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>
+  </symbol>
+  <symbol id="i-clock"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="12" cy="12" r="9"/><path d="M12 6.8V12l3.4 2"/>
   </symbol>
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -177,11 +185,16 @@
     <nav class="nav-links" aria-label="Hauptnavigation">
       <a href="#preise">Preise</a>
       <a href="#kontakt">Kontakt</a>
+      <a href="termin.html">Online buchen</a>
     </nav>
 
-    <a href="tel:+4973486045956" class="btn btn-solid btn-sm nav-call">
+    <a href="tel:+4973486045956" class="btn btn-outline btn-sm nav-call nav-phone">
       <svg aria-hidden="true"><use href="#i-phone"></use></svg>
       07348 6045956
+    </a>
+    <a href="termin.html" class="btn btn-solid btn-sm nav-call">
+      <svg aria-hidden="true"><use href="#i-calendar"></use></svg>
+      Termin buchen
     </a>
 
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menü öffnen">
@@ -194,11 +207,15 @@
 <div id="nav-drawer" class="nav-drawer" aria-hidden="true" aria-label="Mobiles Menü">
   <button type="button" class="nav-drawer-close" aria-label="Menü schließen">&times;</button>
   <nav class="nav-drawer-links" aria-label="Mobile Navigation">
-    <a href="#preise">Preise <span>01</span></a>
-    <a href="#kontakt">Kontakt <span>02</span></a>
+    <a href="termin.html">Online buchen <span>01</span></a>
+    <a href="#preise">Preise <span>02</span></a>
+    <a href="#kontakt">Kontakt <span>03</span></a>
   </nav>
   <div class="nav-drawer-info">
-    <a href="tel:+4973486045956" class="btn btn-solid btn-block">
+    <a href="termin.html" class="btn btn-solid btn-block">
+      <svg aria-hidden="true"><use href="#i-calendar"></use></svg> Termin online buchen
+    </a>
+    <a href="tel:+4973486045956" class="btn btn-outline btn-block">
       <svg aria-hidden="true"><use href="#i-phone"></use></svg> 07348 6045956
     </a>
     <a href="https://www.google.com/maps/dir/?api=1&destination=Kreuzstra%C3%9Fe+8%2C+89160+Dornstadt" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">
@@ -221,13 +238,13 @@
       <p class="hero-lead">Präzise Herrenschnitte und klassische Bartpflege – mitten in Dornstadt bei Ulm.</p>
 
       <div class="hero-ctas">
-        <a href="tel:+4973486045956" class="btn btn-solid">
-          <svg aria-hidden="true"><use href="#i-phone"></use></svg>
-          Termin anrufen
+        <a href="termin.html" class="btn btn-solid">
+          <svg aria-hidden="true"><use href="#i-calendar"></use></svg>
+          Online buchen
         </a>
-        <a href="#preise" class="btn btn-outline">
-          <svg aria-hidden="true"><use href="#i-scissors"></use></svg>
-          Preise ansehen
+        <a href="tel:+4973486045956" class="btn btn-outline">
+          <svg aria-hidden="true"><use href="#i-phone"></use></svg>
+          Anrufen
         </a>
       </div>
 
@@ -303,7 +320,7 @@
       <svg aria-hidden="true"><use href="#i-info"></use></svg>
       <p>
         <strong>Hinweis für unsere Gäste:</strong> Wir bitten Sie, vorab einen Termin zu
-        vereinbaren. Gäste mit Termin werden bevorzugt bedient.
+        vereinbaren – <a href="termin.html">online</a> oder telefonisch. Gäste mit Termin werden bevorzugt bedient.
       </p>
     </div>
 
@@ -371,7 +388,10 @@
       <div class="contact-card" data-reveal>
         <h3><svg aria-hidden="true"><use href="#i-phone"></use></svg> Direkt erreichbar</h3>
         <a href="tel:+4973486045956" class="contact-phone">07348 6045956</a>
-        <p class="contact-note">Rufen Sie uns während der Öffnungszeiten an – wir finden einen Termin, der passt.</p>
+        <p class="contact-note">Rufen Sie uns während der Öffnungszeiten an – oder buchen Sie rund um die Uhr online.</p>
+        <a href="termin.html" class="btn btn-solid btn-sm contact-book">
+          <svg aria-hidden="true"><use href="#i-calendar"></use></svg> Online-Terminbuchung
+        </a>
         <a href="https://www.instagram.com/elegancia_style1/" target="_blank" rel="noopener noreferrer" class="social-link" id="instagram-link">
           <svg aria-hidden="true"><use href="#i-instagram"></use></svg> @elegancia_style1
         </a>
@@ -403,13 +423,13 @@
 <section class="cta-band">
   <div class="container">
     <h2>Bereit für den nächsten Termin?</h2>
-    <p>Ein kurzer Anruf reicht – wir finden gemeinsam einen Zeitpunkt, der in Ihren Tag passt.</p>
+    <p>Online in einer Minute gebucht – oder ein kurzer Anruf, und wir finden gemeinsam einen Zeitpunkt.</p>
     <div class="hero-ctas">
-      <a href="tel:+4973486045956" class="btn btn-solid">
-        <svg aria-hidden="true"><use href="#i-phone"></use></svg> 07348 6045956
+      <a href="termin.html" class="btn btn-solid">
+        <svg aria-hidden="true"><use href="#i-calendar"></use></svg> Online buchen
       </a>
-      <a href="https://www.google.com/maps/dir/?api=1&destination=Kreuzstra%C3%9Fe+8%2C+89160+Dornstadt" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-        <svg aria-hidden="true"><use href="#i-nav"></use></svg> Route planen
+      <a href="tel:+4973486045956" class="btn btn-outline">
+        <svg aria-hidden="true"><use href="#i-phone"></use></svg> 07348 6045956
       </a>
     </div>
   </div>
@@ -429,6 +449,7 @@
       <nav class="footer-nav" aria-label="Footer-Navigation">
         <a href="#preise">Preise</a>
         <a href="#kontakt">Kontakt</a>
+        <a href="termin.html">Online buchen</a>
         <a href="https://www.instagram.com/elegancia_style1/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </nav>
     </div>
@@ -444,7 +465,10 @@
 </footer>
 
 <div class="sticky-cta" id="sticky-cta" role="region" aria-label="Schnellkontakt">
-  <a href="tel:+4973486045956" class="btn btn-solid btn-sm">
+  <a href="termin.html" class="btn btn-solid btn-sm">
+    <svg aria-hidden="true"><use href="#i-calendar"></use></svg> Buchen
+  </a>
+  <a href="tel:+4973486045956" class="btn btn-outline btn-sm">
     <svg aria-hidden="true"><use href="#i-phone"></use></svg> Anrufen
   </a>
   <a href="https://www.google.com/maps/dir/?api=1&destination=Kreuzstra%C3%9Fe+8%2C+89160+Dornstadt" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
@@ -595,6 +619,12 @@
       <p>Die Datenübertragung in die USA wird auf die Standardvertragsklauseln der EU-Kommission gestützt. Details finden Sie hier: <a href="https://privacy.google.com/businesses/gdprcontrollerterms/" target="_blank" rel="noopener noreferrer">https://privacy.google.com/businesses/gdprcontrollerterms/</a> und <a href="https://privacy.google.com/businesses/gdprcontrollerterms/sccs/" target="_blank" rel="noopener noreferrer">https://privacy.google.com/businesses/gdprcontrollerterms/sccs/</a>.</p>
       <p>Mehr Informationen zum Umgang mit Nutzerdaten finden Sie in der Datenschutzerklärung von Google: <a href="https://policies.google.com/privacy?hl=de" target="_blank" rel="noopener noreferrer">https://policies.google.com/privacy?hl=de</a>.</p>
       <p>Das Unternehmen verfügt über eine Zertifizierung nach dem „EU-US Data Privacy Framework“ (DPF). Der DPF ist ein Übereinkommen zwischen der Europäischen Union und den USA, der die Einhaltung europäischer Datenschutzstandards bei Datenverarbeitungen in den USA gewährleisten soll. Jedes nach dem DPF zertifizierte Unternehmen verpflichtet sich, diese Datenschutzstandards einzuhalten. Weitere Informationen hierzu erhalten Sie vom Anbieter unter folgendem Link: <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noopener noreferrer">https://www.dataprivacyframework.gov/participant/5780</a>.</p>
+
+      <h3>7. Online-Terminbuchung</h3>
+      <h4>Planity</h4>
+      <p>Für die Online-Terminbuchung auf unserer Seite „Online-Termin buchen“ binden wir das Buchungsmodul des Dienstes Planity ein. Anbieter ist die Planity GmbH, Christophstraße 15-17, 50670 Köln, Deutschland. Das Modul wird erst geladen, wenn Sie dies durch einen Klick auf „Online-Buchung starten“ oder in den Cookie-Einstellungen erlauben. Ab diesem Zeitpunkt werden technische Daten (u. a. Ihre IP-Adresse) an Planity übertragen; das Modul kann zudem Cookies bzw. Daten im lokalen Speicher Ihres Browsers ablegen, z. B. um Sie in Ihrem Kundenkonto angemeldet zu halten. Rechtsgrundlage hierfür ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit über „Cookie-Einstellungen“ widerrufen können.</p>
+      <p>Wenn Sie einen Termin buchen, verarbeiten wir bzw. Planity die von Ihnen angegebenen Daten (Name, E-Mail-Adresse, Telefonnummer) sowie den gewählten Termin und die Leistung, um den Termin durchzuführen und zu verwalten, Ihnen eine Bestätigung und Erinnerung zu senden und Sie bei Bedarf zu kontaktieren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen bzw. Vertragserfüllung). Die Daten werden gelöscht, sobald sie für die Terminverwaltung nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+      <p>Mit Planity besteht ein Vertrag über Auftragsverarbeitung (Art. 28 DSGVO). Weitere Informationen finden Sie in der <a href="https://www.planity.com/de-DE/privacy-policy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Planity</a>.</p>
     </div>
   </div>
 </div>
@@ -603,7 +633,7 @@
 <div id="cookie-banner" class="cookie-banner" hidden>
   <div class="cookie-banner-content">
     <h3>Cookie- &amp; Datenschutz-Einstellungen</h3>
-    <p>Wir nutzen Cookies und externe Dienste (Google Maps), um Ihnen die bestmögliche Erfahrung zu bieten. Sie können festlegen, welche Kategorien Sie zulassen möchten.</p>
+    <p>Wir nutzen Cookies und externe Dienste (Google Maps, Planity), um Ihnen die bestmögliche Erfahrung zu bieten. Sie können festlegen, welche Kategorien Sie zulassen möchten.</p>
     <div class="cookie-options">
       <label class="cookie-option">
         <input type="checkbox" checked disabled>
@@ -612,6 +642,10 @@
       <label class="cookie-option">
         <input type="checkbox" id="consent-external">
         <span><strong>Externe Medien</strong> — Google Maps</span>
+      </label>
+      <label class="cookie-option">
+        <input type="checkbox" id="consent-booking">
+        <span><strong>Online-Terminbuchung</strong> — Buchungsmodul von Planity</span>
       </label>
     </div>
     <div class="cookie-actions">

@@ -319,6 +319,10 @@ function initLegalModals() {
       closeModal(modalDatenschutz);
     }
   });
+
+  // Deep links such as index.html#datenschutz (used by the footer of termin.html).
+  if (window.location.hash === '#impressum') openModal(modalImpressum);
+  if (window.location.hash === '#datenschutz') openModal(modalDatenschutz);
 }
 
 /* ------------------------------------------------------- cookie consent */
@@ -332,10 +336,20 @@ function initCookieConsent() {
   const btnRejectAll = document.getElementById('btn-cookie-reject-all');
   const btnSettings = document.getElementById('btn-cookie-settings');
   const consentExternalInput = document.getElementById('consent-external');
+  const consentBookingInput = document.getElementById('consent-booking');
+  const btnStartBooking = document.getElementById('btn-start-booking');
+  let current = { external: false, booking: false };
 
   const CONSENT_KEY = 'elegancia_cookie_consent_v1';
 
   const applyConsent = (consent) => {
+    // The Planity widget cannot be unloaded cleanly: reload when its consent is withdrawn.
+    if (current.booking && !consent.booking && document.getElementById('planity-booking')) {
+      window.location.reload();
+      return;
+    }
+    current = { external: Boolean(consent.external), booking: Boolean(consent.booking) };
+    if (consent.booking) loadPlanity();
     if (consent.external) {
       if (mapsIframe && mapsIframe.dataset.src) {
         mapsIframe.src = mapsIframe.dataset.src;
@@ -353,10 +367,11 @@ function initCookieConsent() {
     }
   };
 
-  const saveConsent = (externalAllowed) => {
+  const saveConsent = (externalAllowed, bookingAllowed) => {
     const consent = {
       essential: true,
       external: externalAllowed,
+      booking: bookingAllowed,
       timestamp: new Date().toISOString(),
     };
     try {
@@ -364,6 +379,8 @@ function initCookieConsent() {
     } catch {
       /* storage blocked – consent then applies for this visit only */
     }
+    if (consentExternalInput) consentExternalInput.checked = externalAllowed;
+    if (consentBookingInput) consentBookingInput.checked = bookingAllowed;
     applyConsent(consent);
     if (banner) banner.hidden = true;
   };
@@ -380,6 +397,7 @@ function initCookieConsent() {
       const storedConsent = JSON.parse(storedConsentStr);
       applyConsent(storedConsent);
       if (consentExternalInput) consentExternalInput.checked = Boolean(storedConsent.external);
+      if (consentBookingInput) consentBookingInput.checked = Boolean(storedConsent.booking);
     } catch {
       if (banner) banner.hidden = false;
     }
@@ -388,22 +406,27 @@ function initCookieConsent() {
   }
 
   if (btnAcceptAll) {
-    btnAcceptAll.addEventListener('click', () => saveConsent(true));
+    btnAcceptAll.addEventListener('click', () => saveConsent(true, true));
   }
 
   if (btnAcceptSelection) {
     btnAcceptSelection.addEventListener('click', () => {
       const externalAllowed = consentExternalInput ? consentExternalInput.checked : true;
-      saveConsent(externalAllowed);
+      const bookingAllowed = consentBookingInput ? consentBookingInput.checked : false;
+      saveConsent(externalAllowed, bookingAllowed);
     });
   }
 
   if (btnRejectAll) {
-    btnRejectAll.addEventListener('click', () => saveConsent(false));
+    btnRejectAll.addEventListener('click', () => saveConsent(false, false));
   }
 
   if (btnEnableMaps) {
-    btnEnableMaps.addEventListener('click', () => saveConsent(true));
+    btnEnableMaps.addEventListener('click', () => saveConsent(true, current.booking));
+  }
+
+  if (btnStartBooking) {
+    btnStartBooking.addEventListener('click', () => saveConsent(current.external, true));
   }
 
   if (btnSettings) {
@@ -411,6 +434,51 @@ function initCookieConsent() {
       if (banner) banner.hidden = false;
     });
   }
+}
+
+/* ------------------------------------------------------- online booking */
+// Planity white-label module (https://planity.gitbook.io/planity-white-label-modul).
+// Only loaded on termin.html and only after consent (gate button or cookie settings).
+const PLANITY_KEY = '-OjW9AtNGp_QB9bMHR2p';
+const PLANITY_CDN = 'https://d2skjte8udjqxw.cloudfront.net/widget/production/2';
+let planityLoaded = false;
+
+function loadPlanity() {
+  const container = document.getElementById('planity-booking');
+  if (!container || planityLoaded) {
+    return;
+  }
+  planityLoaded = true;
+
+  // Planity replaces the container node itself, so state lives on the surrounding card.
+  const card = container.closest('.booking-embed') || container.parentElement;
+  const gate = document.getElementById('planity-gate');
+  if (gate) gate.hidden = true;
+  container.hidden = false;
+  card.classList.add('is-loaded');
+  card.setAttribute('aria-busy', 'true');
+
+  const headerHeight = getComputedStyle(document.documentElement).getPropertyValue('--header-h').trim();
+
+  window.planity = {
+    key: PLANITY_KEY,
+    primaryColor: '#8f6d24',
+    container,
+    options: {
+      countryCode: 'DE',
+      headerWidth: headerHeight || '76px',
+    },
+  };
+
+  ['polyfills.latest.js', 'app.latest.js'].forEach((file) => {
+    const script = document.createElement('script');
+    script.src = `${PLANITY_CDN}/${file}`;
+    script.async = false; // keep execution order: polyfills first
+    if (file === 'app.latest.js') {
+      script.addEventListener('load', () => card.removeAttribute('aria-busy'));
+    }
+    document.body.appendChild(script);
+  });
 }
 
 /* ------------------------------------------------------------ footer year */

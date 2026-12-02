@@ -476,6 +476,26 @@ input:focus-visible {
   flex: none;
 }
 
+.nav-call + .nav-call {
+  margin-left: -0.6rem;
+}
+
+.nav-links a[aria-current='page'] {
+  color: var(--gold-300);
+}
+
+.nav-links a[aria-current='page']::after {
+  width: 100%;
+}
+
+/* Header on sub-pages: solid from the start (no hero underneath). */
+.site-header--solid {
+  background: rgba(11, 10, 9, 0.88);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom-color: var(--line);
+}
+
 /* Hamburger */
 .nav-toggle {
   display: none;
@@ -1094,6 +1114,11 @@ a.quick-info-item:hover {
   margin-top: 0.22rem;
 }
 
+.customer-notice a {
+  color: var(--gold-300);
+  text-underline-offset: 3px;
+}
+
 .customer-notice strong {
   color: var(--text);
   font-weight: 600;
@@ -1405,6 +1430,16 @@ a.quick-info-item:hover {
   font-weight: 300;
 }
 
+.contact-card .contact-book {
+  display: flex;
+  width: fit-content;
+  color: var(--ink-900);
+}
+
+.contact-card .contact-book:hover {
+  color: var(--ink-900);
+}
+
 .social-link {
   display: inline-flex;
   align-items: center;
@@ -1482,6 +1517,153 @@ a.quick-info-item:hover {
 
 .map-placeholder-content strong {
   color: var(--text);
+}
+
+/* -------------------------------------------------------------------------
+   15b. ONLINE BOOKING PAGE (termin.html, Planity widget)
+   ------------------------------------------------------------------------- */
+.booking-page {
+  padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 3.5rem));
+}
+
+.booking-page .section-head {
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.back-link {
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+
+.back-link:hover {
+  color: var(--gold-300);
+}
+
+.booking-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.4rem;
+  margin-top: 1.25rem;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  list-style: none;
+  padding: 0;
+}
+
+.booking-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.booking-steps svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold-400);
+}
+
+.booking-embed {
+  max-width: 900px;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-soft);
+  background: #fafaf9;
+  color: #0b0a09;
+}
+
+/* Planity sets its own colours; we only align the type family and reserve space.
+   (Planity replaces #planity-booking, so these rules target the card.) */
+.booking-embed.is-loaded {
+  min-height: 560px;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.booking-embed .planity_ui_appointment_background {
+  font-family: var(--font-body) !important;
+}
+
+.booking-gate {
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+  text-align: center;
+  background: var(--ink-800);
+  color: var(--text-soft);
+}
+
+.booking-gate[hidden] {
+  display: none;
+}
+
+.booking-gate-content {
+  max-width: 480px;
+}
+
+.booking-gate-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--gold-300);
+}
+
+.booking-gate-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.booking-gate h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.booking-gate p {
+  font-size: 0.9rem;
+  font-weight: 300;
+  margin-bottom: 1.4rem;
+}
+
+.booking-gate p a {
+  color: var(--gold-300);
+  text-underline-offset: 3px;
+}
+
+.booking-embed noscript p {
+  padding: 2rem;
+  color: #0b0a09;
+  text-align: center;
+}
+
+.booking-alt {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.94rem;
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+.booking-alt a {
+  color: var(--gold-300);
+  white-space: nowrap;
 }
 
 /* -------------------------------------------------------------------------
@@ -1576,6 +1758,7 @@ a.quick-info-item:hover {
   font-family: inherit;
   font-size: 0.78rem;
   padding: 0;
+  text-decoration: none;
   transition: color 0.3s var(--ease);
 }
 
@@ -1837,6 +2020,16 @@ a.quick-info-item:hover {
   }
 }
 
+@media (max-width: 1180px) {
+  .nav-phone {
+    display: none;
+  }
+
+  .nav-call + .nav-call {
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 900px) {
   :root {
     --header-h: 66px;
@@ -1850,6 +2043,10 @@ a.quick-info-item:hover {
   .nav-links,
   .nav-call {
     display: none;
+  }
+
+  .site-footer.site-footer--compact {
+    padding-bottom: 2.5rem;
   }
 
   .nav-toggle {
