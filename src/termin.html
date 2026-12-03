@@ -153,18 +153,8 @@
       </div>
 
       <div class="booking-embed">
-        <!-- Planity loads only after consent: see loadPlanity() in js/app.js -->
-        <div class="booking-gate" id="planity-gate">
-          <div class="booking-gate-content">
-            <span class="booking-gate-icon" aria-hidden="true"><svg><use href="#i-calendar"></use></svg></span>
-            <h2>Bereit zum Buchen?</h2>
-            <p>Die Terminbuchung wird von unserem Partner Planity bereitgestellt. Mit dem Start werden Daten an Planity übertragen – Details in der <a href="index.html#datenschutz">Datenschutzerklärung</a>.</p>
-            <button type="button" class="btn btn-solid" id="btn-start-booking">
-              <svg aria-hidden="true"><use href="#i-calendar"></use></svg> Online-Buchung starten
-            </button>
-          </div>
-        </div>
-        <div id="planity-booking" hidden></div>
+        <!-- Planity booking widget, loaded by initBooking() in js/app.js -->
+        <div id="planity-booking"></div>
         <noscript>
           <p>Für die Online-Buchung wird JavaScript benötigt. Termine gerne telefonisch: <a href="tel:+4973486045956">07348 6045956</a></p>
         </noscript>
@@ -174,6 +164,7 @@
         Lieber persönlich? Rufen Sie uns an: <a href="tel:+4973486045956">07348 6045956</a>
         <br>Mo–Fr 09–19 Uhr · Sa 09–18 Uhr
       </p>
+      <p class="booking-privacy">Die Online-Buchung wird von unserem Partner Planity bereitgestellt. Hinweise zum Datenschutz finden Sie in unserer <a href="index.html#datenschutz">Datenschutzerklärung</a>.</p>
     </div>
   </section>
 </main>
@@ -200,38 +191,10 @@
       <div class="legal-links">
         <a class="legal-link" href="index.html#impressum">Impressum</a>
         <a class="legal-link" href="index.html#datenschutz">Datenschutz</a>
-        <button type="button" class="legal-link" id="btn-cookie-settings">Cookie-Einstellungen</button>
       </div>
     </div>
   </div>
 </footer>
-
-<!-- COOKIE CONSENT BANNER -->
-<div id="cookie-banner" class="cookie-banner" hidden>
-  <div class="cookie-banner-content">
-    <h3>Cookie- &amp; Datenschutz-Einstellungen</h3>
-    <p>Wir nutzen Cookies und externe Dienste (Google Maps, Planity), um Ihnen die bestmögliche Erfahrung zu bieten. Sie können festlegen, welche Kategorien Sie zulassen möchten.</p>
-    <div class="cookie-options">
-      <label class="cookie-option">
-        <input type="checkbox" checked disabled>
-        <span><strong>Essentiell</strong> — notwendig für die Grundfunktionen</span>
-      </label>
-      <label class="cookie-option">
-        <input type="checkbox" id="consent-external">
-        <span><strong>Externe Medien</strong> — Google Maps</span>
-      </label>
-      <label class="cookie-option">
-        <input type="checkbox" id="consent-booking">
-        <span><strong>Online-Terminbuchung</strong> — Buchungsmodul von Planity</span>
-      </label>
-    </div>
-    <div class="cookie-actions">
-      <button type="button" class="btn btn-solid btn-sm" id="btn-cookie-accept-all">Alle akzeptieren</button>
-      <button type="button" class="btn btn-outline btn-sm" id="btn-cookie-accept-selection">Auswahl speichern</button>
-      <button type="button" class="btn btn-outline btn-sm" id="btn-cookie-reject-all">Nur essenzielle</button>
-    </div>
-  </div>
-</div>
 
 <script src="js/app.js"></script>
 </body>

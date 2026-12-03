@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaq();
   initLegalModals();
   initCookieConsent();
+  initBooking();
   initFooterYear();
 });
 
@@ -336,20 +337,10 @@ function initCookieConsent() {
   const btnRejectAll = document.getElementById('btn-cookie-reject-all');
   const btnSettings = document.getElementById('btn-cookie-settings');
   const consentExternalInput = document.getElementById('consent-external');
-  const consentBookingInput = document.getElementById('consent-booking');
-  const btnStartBooking = document.getElementById('btn-start-booking');
-  let current = { external: false, booking: false };
 
   const CONSENT_KEY = 'elegancia_cookie_consent_v1';
 
   const applyConsent = (consent) => {
-    // The Planity widget cannot be unloaded cleanly: reload when its consent is withdrawn.
-    if (current.booking && !consent.booking && document.getElementById('planity-booking')) {
-      window.location.reload();
-      return;
-    }
-    current = { external: Boolean(consent.external), booking: Boolean(consent.booking) };
-    if (consent.booking) loadPlanity();
     if (consent.external) {
       if (mapsIframe && mapsIframe.dataset.src) {
         mapsIframe.src = mapsIframe.dataset.src;
@@ -367,11 +358,10 @@ function initCookieConsent() {
     }
   };
 
-  const saveConsent = (externalAllowed, bookingAllowed) => {
+  const saveConsent = (externalAllowed) => {
     const consent = {
       essential: true,
       external: externalAllowed,
-      booking: bookingAllowed,
       timestamp: new Date().toISOString(),
     };
     try {
@@ -380,7 +370,6 @@ function initCookieConsent() {
       /* storage blocked – consent then applies for this visit only */
     }
     if (consentExternalInput) consentExternalInput.checked = externalAllowed;
-    if (consentBookingInput) consentBookingInput.checked = bookingAllowed;
     applyConsent(consent);
     if (banner) banner.hidden = true;
   };
@@ -397,7 +386,6 @@ function initCookieConsent() {
       const storedConsent = JSON.parse(storedConsentStr);
       applyConsent(storedConsent);
       if (consentExternalInput) consentExternalInput.checked = Boolean(storedConsent.external);
-      if (consentBookingInput) consentBookingInput.checked = Boolean(storedConsent.booking);
     } catch {
       if (banner) banner.hidden = false;
     }
@@ -406,27 +394,22 @@ function initCookieConsent() {
   }
 
   if (btnAcceptAll) {
-    btnAcceptAll.addEventListener('click', () => saveConsent(true, true));
+    btnAcceptAll.addEventListener('click', () => saveConsent(true));
   }
 
   if (btnAcceptSelection) {
     btnAcceptSelection.addEventListener('click', () => {
       const externalAllowed = consentExternalInput ? consentExternalInput.checked : true;
-      const bookingAllowed = consentBookingInput ? consentBookingInput.checked : false;
-      saveConsent(externalAllowed, bookingAllowed);
+      saveConsent(externalAllowed);
     });
   }
 
   if (btnRejectAll) {
-    btnRejectAll.addEventListener('click', () => saveConsent(false, false));
+    btnRejectAll.addEventListener('click', () => saveConsent(false));
   }
 
   if (btnEnableMaps) {
-    btnEnableMaps.addEventListener('click', () => saveConsent(true, current.booking));
-  }
-
-  if (btnStartBooking) {
-    btnStartBooking.addEventListener('click', () => saveConsent(current.external, true));
+    btnEnableMaps.addEventListener('click', () => saveConsent(true));
   }
 
   if (btnSettings) {
@@ -438,24 +421,20 @@ function initCookieConsent() {
 
 /* ------------------------------------------------------- online booking */
 // Planity white-label module (https://planity.gitbook.io/planity-white-label-modul).
-// Only loaded on termin.html and only after consent (gate button or cookie settings).
+// Loaded only on termin.html, as soon as the page opens: visitors go there to book, so the
+// widget is a service they explicitly request (§ 25 Abs. 2 Nr. 2 TDDDG) and needs no
+// cookie consent. The homepage never loads Planity.
 const PLANITY_KEY = '-OjW9AtNGp_QB9bMHR2p';
 const PLANITY_CDN = 'https://d2skjte8udjqxw.cloudfront.net/widget/production/2';
-let planityLoaded = false;
 
-function loadPlanity() {
+function initBooking() {
   const container = document.getElementById('planity-booking');
-  if (!container || planityLoaded) {
+  if (!container) {
     return;
   }
-  planityLoaded = true;
 
   // Planity replaces the container node itself, so state lives on the surrounding card.
   const card = container.closest('.booking-embed') || container.parentElement;
-  const gate = document.getElementById('planity-gate');
-  if (gate) gate.hidden = true;
-  container.hidden = false;
-  card.classList.add('is-loaded');
   card.setAttribute('aria-busy', 'true');
 
   const headerHeight = getComputedStyle(document.documentElement).getPropertyValue('--header-h').trim();
