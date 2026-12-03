@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaq();
   initLegalModals();
   initCookieConsent();
+  initBooking();
   initFooterYear();
 });
 
@@ -319,6 +320,10 @@ function initLegalModals() {
       closeModal(modalDatenschutz);
     }
   });
+
+  // Deep links such as index.html#datenschutz (used by the footer of termin.html).
+  if (window.location.hash === '#impressum') openModal(modalImpressum);
+  if (window.location.hash === '#datenschutz') openModal(modalDatenschutz);
 }
 
 /* ------------------------------------------------------- cookie consent */
@@ -364,6 +369,7 @@ function initCookieConsent() {
     } catch {
       /* storage blocked – consent then applies for this visit only */
     }
+    if (consentExternalInput) consentExternalInput.checked = externalAllowed;
     applyConsent(consent);
     if (banner) banner.hidden = true;
   };
@@ -411,6 +417,47 @@ function initCookieConsent() {
       if (banner) banner.hidden = false;
     });
   }
+}
+
+/* ------------------------------------------------------- online booking */
+// Planity white-label module (https://planity.gitbook.io/planity-white-label-modul).
+// Loaded only on termin.html, as soon as the page opens: visitors go there to book, so the
+// widget is a service they explicitly request (§ 25 Abs. 2 Nr. 2 TDDDG) and needs no
+// cookie consent. The homepage never loads Planity.
+const PLANITY_KEY = '-OjW9AtNGp_QB9bMHR2p';
+const PLANITY_CDN = 'https://d2skjte8udjqxw.cloudfront.net/widget/production/2';
+
+function initBooking() {
+  const container = document.getElementById('planity-booking');
+  if (!container) {
+    return;
+  }
+
+  // Planity replaces the container node itself, so state lives on the surrounding card.
+  const card = container.closest('.booking-embed') || container.parentElement;
+  card.setAttribute('aria-busy', 'true');
+
+  const headerHeight = getComputedStyle(document.documentElement).getPropertyValue('--header-h').trim();
+
+  window.planity = {
+    key: PLANITY_KEY,
+    primaryColor: '#8f6d24',
+    container,
+    options: {
+      countryCode: 'DE',
+      headerWidth: headerHeight || '76px',
+    },
+  };
+
+  ['polyfills.latest.js', 'app.latest.js'].forEach((file) => {
+    const script = document.createElement('script');
+    script.src = `${PLANITY_CDN}/${file}`;
+    script.async = false; // keep execution order: polyfills first
+    if (file === 'app.latest.js') {
+      script.addEventListener('load', () => card.removeAttribute('aria-busy'));
+    }
+    document.body.appendChild(script);
+  });
 }
 
 /* ------------------------------------------------------------ footer year */
