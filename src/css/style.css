@@ -1615,6 +1615,16 @@ a.quick-info-item:hover {
   color: #8f6d24 !important;
 }
 
+/* iOS Safari zooms into form fields under 16px on focus (e.g. Planity's employee picker).
+   16px stops that while pinch-zoom keeps working. */
+@media (max-width: 768px) {
+  .booking-embed input,
+  .booking-embed select,
+  .booking-embed textarea {
+    font-size: 16px !important;
+  }
+}
+
 .booking-embed noscript p {
   padding: 2rem;
   color: #0b0a09;
